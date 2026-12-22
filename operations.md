@@ -43,10 +43,8 @@ flowchart TB
   J -->|red| EV[Failure evidence saved]
 ```
 
-**Every pull request** runs, among other checks: lint and formatting, the build, unit tests
-selected by what the change affects, the API contract check, the spec mirror, the error-contract
-ratchet, a migration guard, a dependency audit and a check that the issue's file paths and
-commands still exist.
+**Every pull request** runs lint, the build, the tests the change affects, the API contract
+check and the spec mirror, among other guards.
 
 **Promotion** takes a specific pair of frontend and backend commits, starts the stack from those
 exact images and runs the frontend, backend and API suites plus the browser journeys before

@@ -13,7 +13,7 @@ flowchart TB
   I[Idea] --> D[Domain document]
   D --> Q[Questions become decisions]
   Q --> B[Sized issues]
-  B --> W[Agents in parallel worktrees]
+  B --> W[Agents implement]
   W --> R[Two AI reviews]
   R --> C{CI green?}
   C -->|yes| M[Merge]
@@ -21,18 +21,13 @@ flowchart TB
   M --> P[Promote to production]
 ```
 
-Each step is a reusable agent skill with a defined input and output:
-
-| Step | Skill | What it does |
-|---|---|---|
-| 1 | Domain doc | Turns a feature description into a draft spec, explores the code for touchpoints and moves every ambiguity into Open Questions |
-| 2 | Solve gaps | Interviews the product owner one theme at a time; each answer becomes a numbered Decision |
-| 3 | Create issues | Turns the breakdown into sized GitHub issues with acceptance criteria, dependencies and verification commands |
-| 4 | Implement issue | Branches, implements to the acceptance criteria, runs the verification, opens a PR that maps each criterion to how it is met |
-| 5 | Revise doc | Records a change to shipped behaviour as a numbered revision, never a silent rewrite |
-| 6 | Implement feature | Drives a whole milestone: up to 3 issues in parallel worktrees, merges only on green checks, parks spec holes instead of guessing |
-| — | Triage bug | Confirms a bug against the code, classifies it (code violates spec, spec gap, pure defect) and routes it into the spec before any fix |
-| — | Initiative, roadmap | The layer above features: ideas that span product, marketing, legal and operations, with success signals |
+Each stage has a defined input and output. A feature starts as a domain document, every
+ambiguity becomes a question answered by the product owner and recorded as a decision, and only
+then is the work split into sized issues with acceptance criteria. Agents implement those issues,
+and when the spec has a gap they stop and ask instead of guessing. Bugs are routed back into the
+spec before they are fixed, and changes to shipped behaviour are recorded as revisions, never as
+silent rewrites. Above features, initiatives and a roadmap connect product, marketing, legal and
+operations.
 
 The same flow runs on GitHub Issues and Projects here; it maps directly to Jira and
 Confluence.
@@ -58,13 +53,8 @@ flowchart LR
 | Domain documents fully enforced in CI | 4 of 9 |
 | Test files read | 665 |
 
-- A test that cites an id the spec does not define fails the build.
-- In an enforced document, an unproven criterion fails the build. Documents not yet enforced sit
-  on a list that can only shrink.
-- End-to-end journeys count only when proven at the layer the spec declares (browser journeys in
-  Playwright, API journeys in backend end-to-end tests).
-- A bug fix names the test that reproduces it, and the PR shows that test red on the old code
-  and green on the fix.
+The build fails when a criterion is left unproven, and the share of the spec under that rule only
+grows. A bug fix comes with the test that reproduces it.
 
 ## Non-functional requirements with a number
 
@@ -86,11 +76,9 @@ travel together, changing the requirement forces changing the guard in the same 
 
 ## Review by independent agents
 
-Before a PR opens, two reviewer agents running on different models review the same diff in
-parallel, without seeing each other's findings. Each checks the acceptance criteria and the
-repository rules, and classifies every finding as **blocking** or **non-blocking**. Blocking
-findings are fixed and both rounds run again, up to 3 times before escalating to a human.
-Non-blocking findings are recorded in the PR and never gate the merge.
+Before a PR opens, two independent reviewer agents check the same change against the acceptance
+criteria and the repository rules, without seeing each other's findings. Blocking findings are
+fixed before the merge; anything the agents cannot settle goes to a person.
 
 ## Measuring the process
 

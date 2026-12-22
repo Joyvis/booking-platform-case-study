@@ -14,7 +14,7 @@ flowchart TB
   I[Ideia] --> D[Documento de domínio]
   D --> Q[Dúvidas viram decisões]
   Q --> B[Issues dimensionadas]
-  B --> W[Agentes em worktrees paralelas]
+  B --> W[Agentes implementam]
   W --> R[Duas revisões por IA]
   R --> C{CI verde?}
   C -->|sim| M[Merge]
@@ -22,18 +22,13 @@ flowchart TB
   M --> P[Promoção para produção]
 ```
 
-Cada etapa é uma skill reutilizável de agente, com entrada e saída definidas:
-
-| Etapa | Skill | O que faz |
-|---|---|---|
-| 1 | Documento de domínio | Transforma a descrição de uma funcionalidade numa especificação inicial, explora o código atrás dos pontos afetados e leva toda ambiguidade para as Dúvidas |
-| 2 | Resolver lacunas | Entrevista o dono do produto, um tema por vez; cada resposta vira uma Decisão numerada |
-| 3 | Criar issues | Transforma a quebra em issues dimensionadas no GitHub, com critérios de aceite, dependências e comandos de verificação |
-| 4 | Implementar issue | Cria a branch, implementa conforme os critérios de aceite, roda a verificação e abre um PR que liga cada critério ao que o atende |
-| 5 | Revisar documento | Registra uma mudança em comportamento já entregue como revisão numerada, nunca como reescrita silenciosa |
-| 6 | Implementar funcionalidade | Conduz um marco inteiro: até 3 issues em worktrees paralelas, merge só com checks verdes, e para diante de lacunas na especificação em vez de adivinhar |
-| — | Triagem de bug | Confirma o bug no código, classifica (código contraria a especificação, lacuna na especificação, defeito puro) e leva para a especificação antes de qualquer correção |
-| — | Iniciativa, roadmap | A camada acima das funcionalidades: ideias que envolvem produto, marketing, jurídico e operação, com sinais de sucesso |
+Cada etapa tem entrada e saída definidas. Uma funcionalidade começa como documento de domínio,
+toda ambiguidade vira uma pergunta respondida pelo dono do produto e registrada como decisão, e só
+então o trabalho é quebrado em issues dimensionadas com critérios de aceite. Os agentes
+implementam essas issues e, quando a especificação tem uma lacuna, param e perguntam em vez de
+adivinhar. Bugs voltam para a especificação antes de serem corrigidos, e mudanças em comportamento
+já entregue são registradas como revisões, nunca como reescritas silenciosas. Acima das
+funcionalidades, iniciativas e um roadmap conectam produto, marketing, jurídico e operação.
 
 Aqui o fluxo roda em GitHub Issues e Projects; ele se traduz diretamente para Jira e Confluence.
 
@@ -58,13 +53,8 @@ flowchart LR
 | Documentos de domínio totalmente travados no CI | 4 de 9 |
 | Arquivos de teste lidos | 665 |
 
-- Um teste que cita um id inexistente na especificação quebra o build.
-- Num documento travado, um critério sem prova quebra o build. Os documentos ainda não travados
-  ficam numa lista que só pode diminuir.
-- Jornadas end-to-end só contam quando provadas na camada que a especificação declara (jornadas
-  de navegador no Playwright, jornadas de API nos testes end-to-end do backend).
-- A correção de um bug nomeia o teste que o reproduz, e o PR mostra esse teste vermelho no código
-  antigo e verde na correção.
+O build quebra quando um critério fica sem prova, e a parte da especificação sob essa regra só
+cresce. A correção de um bug vem com o teste que o reproduz.
 
 ## Requisitos não funcionais com número
 
@@ -86,11 +76,9 @@ Como a regra e a decisão andam juntas, mudar o requisito obriga a mudar a regra
 
 ## Revisão por agentes independentes
 
-Antes de abrir um PR, dois agentes revisores rodando em modelos diferentes revisam o mesmo diff
-em paralelo, sem ver o que o outro encontrou. Cada um verifica os critérios de aceite e as regras
-do repositório e classifica cada achado como **bloqueante** ou **não bloqueante**. Os achados
-bloqueantes são corrigidos e as duas revisões rodam de novo, até 3 vezes antes de escalar para
-uma pessoa. Os não bloqueantes ficam registrados no PR e nunca travam o merge.
+Antes de abrir um PR, dois agentes revisores independentes verificam a mesma mudança contra os
+critérios de aceite e as regras do repositório, sem ver o que o outro encontrou. Achados
+bloqueantes são corrigidos antes do merge; o que os agentes não resolvem vai para uma pessoa.
 
 ## Medindo o processo
 

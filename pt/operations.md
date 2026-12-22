@@ -43,10 +43,8 @@ flowchart TB
   J -->|vermelho| EV[Evidências da falha salvas]
 ```
 
-**Todo pull request** roda, entre outras verificações: lint e formatação, o build, testes
-unitários selecionados pelo que a mudança afeta, a verificação do contrato da API, o espelho da
-especificação, a trava do contrato de erros, uma guarda de migrações, uma auditoria de
-dependências e uma checagem de que os arquivos e comandos citados na issue ainda existem.
+**Todo pull request** roda lint, o build, os testes afetados pela mudança, a verificação do
+contrato da API e o espelho da especificação, entre outras verificações.
 
 **A promoção** pega um par específico de commits do frontend e do backend, sobe o sistema a partir
 dessas imagens exatas e roda as suítes do frontend, do backend e da API, além das jornadas no
