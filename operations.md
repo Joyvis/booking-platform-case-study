@@ -9,19 +9,19 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 
 ```mermaid
 flowchart LR
-  U[Users] --> CF[Cloudflare<br/>DDoS, WAF, cache]
-  CF --> CA[Caddy<br/>TLS, reverse proxy]
-  subgraph Host[Fixed-size cloud host · Docker Compose]
+  U[Users] --> CF[Cloudflare]
+  CF --> CA[Caddy]
+  subgraph Host[Fixed-size host]
     CA --> FE[Frontend]
     CA --> BE[Backend API]
     BE --> DB[(PostgreSQL)]
     AL[Grafana Alloy]
   end
-  BE -.->|traces and metrics| AL
+  BE -.->|telemetry| AL
   AL -.-> GR[Grafana]
-  FE -.->|real-user monitoring| GR
-  FE -.->|product analytics| PH[PostHog]
-  DB -->|daily dump| S3[(Object storage)]
+  FE -.->|RUM| GR
+  FE -.->|analytics| PH[PostHog]
+  DB -->|daily dump| S3[(Backups)]
 ```
 
 - **Fixed size on purpose.** No autoscaling: volumetric attacks stop at the edge, and per-IP rate

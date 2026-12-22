@@ -6,15 +6,15 @@
 
 ```mermaid
 flowchart LR
-  Customer[Cliente<br/>página pública de agendamento] --> FE
-  Owner[Dono e equipe<br/>painel] --> FE
-  FE[Frontend Next.js] -->|cliente tipado gerado<br/>do contrato OpenAPI| BE
-  BE[API NestJS<br/>CQRS + eventos de domínio] --> DB[(PostgreSQL)]
-  BE --> WA[WhatsApp Business<br/>Platform]
+  C[Clientes] --> FE[Next.js frontend]
+  O[Dono e equipe] --> FE
+  FE -->|cliente tipado| BE[NestJS API]
+  BE --> DB[(PostgreSQL)]
+  BE --> WA[WhatsApp]
   BE --> PAY[Stripe]
-  BE --> ST[Armazenamento de arquivos]
-  BE -.->|OpenTelemetry| OBS[Grafana]
-  FE -.->|RUM e analytics| OBS
+  BE --> ST[Arquivos]
+  BE -.->|telemetria| OBS[Grafana]
+  FE -.->|telemetria| OBS
 ```
 
 - **Um backend, um frontend, um banco.** Um monólito modular: as fronteiras vivem dentro do
@@ -29,17 +29,6 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  tenancy[tenancy<br/>tenants, usuários, papéis, auth]
-  catalog[catalog<br/>serviços, produtos, combos]
-  scheduling[scheduling<br/>agenda da equipe, disponibilidade]
-  commerce[commerce<br/>agendamentos, carrinhos, séries, reembolsos]
-  payments[payments<br/>políticas de pagamento, provedor]
-  subscription[subscription<br/>planos, ciclos, benefícios]
-  packages[packages<br/>créditos do cliente]
-  inventory[inventory<br/>razão de estoque]
-  notifications[notifications<br/>confirmações e lembretes no WhatsApp]
-  shop[shop<br/>vitrine pública, só leitura]
-
   catalog --> tenancy
   scheduling --> catalog
   commerce --> scheduling
@@ -51,10 +40,24 @@ flowchart TB
   shop --> scheduling
   shop --> subscription
   shop --> packages
-  commerce -. SaleOrderConfirmed / Rescheduled / Cancelled .-> notifications
-  commerce -. SaleOrderCompleted .-> inventory
-  payments -. SubscriptionActivated .-> subscription
+  commerce -. eventos de agendamento .-> notifications
+  commerce -. venda concluída .-> inventory
+  payments -. assinatura ativada .-> subscription
 ```
+
+| Contexto | Responsável por |
+|---|---|
+| tenancy | Negócios, usuários, papéis, autenticação |
+| catalog | Serviços, produtos, combos |
+| scheduling | Agenda da equipe, disponibilidade |
+| commerce | Agendamentos, carrinhos, séries recorrentes, reembolsos |
+| payments | Políticas de pagamento, interface de provedor |
+| subscription | Planos, ciclos de cobrança, benefícios |
+| packages | Créditos do cliente |
+| inventory | Razão de estoque atualizado pelas vendas concluídas |
+| notifications | Confirmações e lembretes no WhatsApp |
+| shop | Vitrine pública, só leitura |
+
 
 Setas contínuas são dependências de código; setas pontilhadas são eventos de domínio. Os
 contextos de apoio (busca de endereço, geolocalização, armazenamento) e o núcleo `shared` ficaram
@@ -77,10 +80,10 @@ Regras que mantêm o mapa fiel:
 
 ```mermaid
 flowchart LR
-  C[Controllers e DTOs] -->|geram| O[openapi.json]
-  O -->|gera| T[Tipos e cliente do frontend]
-  O -->|verificação no CI| G{Contrato bate<br/>com o código?}
-  G -->|não| F[Build falha]
+  C[Código do backend] -->|gera| O[openapi.json]
+  O -->|gera| T[Tipos do frontend]
+  O --> G{Bate com o código?}
+  G -->|no| F[CI falha]
 ```
 
 - O contrato da API é gerado a partir do código do backend, nunca escrito à mão.

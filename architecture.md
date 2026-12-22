@@ -6,15 +6,15 @@
 
 ```mermaid
 flowchart LR
-  Customer[Customer<br/>public booking page] --> FE
-  Owner[Owner and staff<br/>back office] --> FE
-  FE[Next.js frontend] -->|typed client generated<br/>from the OpenAPI contract| BE
-  BE[NestJS API<br/>CQRS + domain events] --> DB[(PostgreSQL)]
-  BE --> WA[WhatsApp Business<br/>Platform]
+  C[Customers] --> FE[Next.js frontend]
+  O[Owners and staff] --> FE
+  FE -->|typed client| BE[NestJS API]
+  BE --> DB[(PostgreSQL)]
+  BE --> WA[WhatsApp]
   BE --> PAY[Stripe]
-  BE --> ST[Object storage]
-  BE -.->|OpenTelemetry| OBS[Grafana]
-  FE -.->|RUM and analytics| OBS
+  BE --> ST[File storage]
+  BE -.->|telemetry| OBS[Grafana]
+  FE -.->|telemetry| OBS
 ```
 
 - **One backend, one frontend, one database.** A modular monolith: the boundaries live inside
@@ -29,17 +29,6 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  tenancy[tenancy<br/>tenants, users, roles, auth]
-  catalog[catalog<br/>services, products, combos]
-  scheduling[scheduling<br/>staff schedules, availability]
-  commerce[commerce<br/>bookings, carts, series, refunds]
-  payments[payments<br/>payment policies, provider seam]
-  subscription[subscription<br/>plans, cycles, entitlements]
-  packages[packages<br/>customer credits]
-  inventory[inventory<br/>stock ledger]
-  notifications[notifications<br/>WhatsApp confirmations, reminders]
-  shop[shop<br/>public storefront, read-only]
-
   catalog --> tenancy
   scheduling --> catalog
   commerce --> scheduling
@@ -51,10 +40,24 @@ flowchart TB
   shop --> scheduling
   shop --> subscription
   shop --> packages
-  commerce -. SaleOrderConfirmed / Rescheduled / Cancelled .-> notifications
-  commerce -. SaleOrderCompleted .-> inventory
-  payments -. SubscriptionActivated .-> subscription
+  commerce -. booking events .-> notifications
+  commerce -. sale completed .-> inventory
+  payments -. subscription activated .-> subscription
 ```
+
+| Context | Owns |
+|---|---|
+| tenancy | Businesses, users, roles, authentication |
+| catalog | Services, products, combos |
+| scheduling | Staff schedules, availability |
+| commerce | Bookings, carts, recurring series, refunds |
+| payments | Payment policies, provider interface |
+| subscription | Plans, billing cycles, entitlements |
+| packages | Customer credits |
+| inventory | Stock ledger driven by completed sales |
+| notifications | WhatsApp confirmations and reminders |
+| shop | Public storefront, read-only |
+
 
 Solid arrows are code dependencies; dotted arrows are domain events. Supporting contexts
 (address lookup, geocoding, storage) and the `shared` kernel are left out for clarity.
@@ -75,10 +78,10 @@ Rules that keep the map honest:
 
 ```mermaid
 flowchart LR
-  C[Controllers and DTOs] -->|emit| O[openapi.json]
-  O -->|generate| T[Frontend types and client]
-  O -->|CI contract check| G{Spec matches code?}
-  G -->|no| F[Build fails]
+  C[Backend code] -->|emits| O[openapi.json]
+  O -->|generates| T[Frontend types]
+  O --> G{Matches code?}
+  G -->|no| F[CI fails]
 ```
 
 - The API contract is generated from the backend code, never written by hand.

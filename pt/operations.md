@@ -9,19 +9,19 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 
 ```mermaid
 flowchart LR
-  U[Usuários] --> CF[Cloudflare<br/>DDoS, WAF, cache]
-  CF --> CA[Caddy<br/>TLS, proxy reverso]
-  subgraph Host[Servidor de tamanho fixo · Docker Compose]
+  U[Usuários] --> CF[Cloudflare]
+  CF --> CA[Caddy]
+  subgraph Host[Servidor de tamanho fixo]
     CA --> FE[Frontend]
     CA --> BE[API do backend]
     BE --> DB[(PostgreSQL)]
     AL[Grafana Alloy]
   end
-  BE -.->|traces e métricas| AL
+  BE -.->|telemetria| AL
   AL -.-> GR[Grafana]
-  FE -.->|monitoramento de usuários reais| GR
-  FE -.->|analytics de produto| PH[PostHog]
-  DB -->|dump diário| S3[(Armazenamento de objetos)]
+  FE -.->|RUM| GR
+  FE -.->|analytics| PH[PostHog]
+  DB -->|dump diário| S3[(Backups)]
 ```
 
 - **Tamanho fixo de propósito.** Sem escalonamento automático: ataques de volume param na borda,
