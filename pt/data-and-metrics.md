@@ -28,11 +28,11 @@ entregue aos negócios e aos seus clientes, não cadastros ou visitas à página
 ## Da ideia ao resultado medido
 
 ```mermaid
-flowchart LR
-  H[Ideia como hipótese<br/>efeito esperado + métrica + prazo] --> S[Sinais de sucesso e<br/>limites para ajustar ou parar]
-  S --> B[Linha de base registrada<br/>antes da mudança]
+flowchart TB
+  H[Hipótese com métrica e prazo] --> S[Sinais de sucesso e limites]
+  S --> B[Linha de base antes da mudança]
   B --> SH[Lançamento]
-  SH --> M[Medição<br/>analytics de produto + contagens no banco]
+  SH --> M[Medição: analytics e banco]
   M --> R{Revisão}
   R -->|na meta| C[Continuar]
   R -->|em parte| A[Ajustar]

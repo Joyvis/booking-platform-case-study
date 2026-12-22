@@ -33,14 +33,14 @@ flowchart LR
 ## From commit to production
 
 ```mermaid
-flowchart LR
+flowchart TB
   PR[Pull request] --> CI[CI checks]
   CI --> MG[Merge to main]
-  MG --> IMG[Image built and<br/>published per commit]
-  IMG --> PRO[Promote<br/>frontend + backend pair]
-  PRO --> J{Full suites and<br/>browser journeys<br/>on the promoted images}
+  MG --> IMG[Image per commit]
+  IMG --> PRO[Promote a frontend + backend pair]
+  PRO --> J{Full suites and browser journeys}
   J -->|green| DEP[Deploy by commit SHA]
-  J -->|red| EV[Failure evidence<br/>saved for diagnosis]
+  J -->|red| EV[Failure evidence saved]
 ```
 
 **Every pull request** runs, among other checks: lint and formatting, the build, unit tests

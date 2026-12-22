@@ -9,12 +9,12 @@ what they built matches the specification, and measures where the process itself
 ## From idea to production
 
 ```mermaid
-flowchart LR
-  I[Idea] --> D[Domain document<br/>requirements, model,<br/>acceptance criteria]
-  D --> Q[Open questions<br/>resolved as<br/>recorded decisions]
-  Q --> B[Issue breakdown<br/>sized, with dependencies]
-  B --> W[Agents implement in<br/>parallel worktrees]
-  W --> R[Two independent<br/>AI review rounds]
+flowchart TB
+  I[Idea] --> D[Domain document]
+  D --> Q[Questions become decisions]
+  Q --> B[Sized issues]
+  B --> W[Agents in parallel worktrees]
+  W --> R[Two AI reviews]
   R --> C{CI green?}
   C -->|yes| M[Merge]
   C -->|no| W
@@ -45,10 +45,10 @@ the spec, beside the tests that prove it.
 
 ```mermaid
 flowchart LR
-  AC["Acceptance criterion<br/>AC3: a booking cancelled before<br/>the reminder time never sends it"] --> T["Test cites it<br/>it('skips cancelled bookings (AC3)')"]
-  T --> SM[Spec mirror<br/>generated page]
-  SM --> CK{Every criterion<br/>proven?}
-  CK -->|no| F[Commit hook and CI fail]
+  AC[Criterion AC3 in the spec] --> T[Test title cites AC3]
+  T --> SM[Spec mirror]
+  SM --> CK{All proven?}
+  CK -->|no| F[CI fails]
 ```
 
 | Pilot scope (current) | |

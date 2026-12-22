@@ -10,12 +10,12 @@ próprio processo falha.
 ## Da ideia à produção
 
 ```mermaid
-flowchart LR
-  I[Ideia] --> D[Documento de domínio<br/>requisitos, modelo,<br/>critérios de aceite]
-  D --> Q[Dúvidas<br/>resolvidas como<br/>decisões registradas]
-  Q --> B[Quebra em issues<br/>dimensionadas, com dependências]
-  B --> W[Agentes implementam em<br/>worktrees paralelas]
-  W --> R[Duas revisões<br/>independentes por IA]
+flowchart TB
+  I[Ideia] --> D[Documento de domínio]
+  D --> Q[Dúvidas viram decisões]
+  Q --> B[Issues dimensionadas]
+  B --> W[Agentes em worktrees paralelas]
+  W --> R[Duas revisões por IA]
   R --> C{CI verde?}
   C -->|sim| M[Merge]
   C -->|não| W
@@ -45,10 +45,10 @@ automaticamente, coloca cada critério, citado da especificação, ao lado dos t
 
 ```mermaid
 flowchart LR
-  AC["Critério de aceite<br/>AC3: um agendamento cancelado antes<br/>do horário do lembrete nunca o dispara"] --> T["O teste o cita<br/>it('ignora agendamentos cancelados (AC3)')"]
-  T --> SM[Espelho da especificação<br/>página gerada]
-  SM --> CK{Todo critério<br/>provado?}
-  CK -->|não| F[Hook de commit e CI falham]
+  AC[Critério AC3 na especificação] --> T[Título do teste cita AC3]
+  T --> SM[Espelho da especificação]
+  SM --> CK{Tudo provado?}
+  CK -->|não| F[CI falha]
 ```
 
 | Escopo do piloto (atual) | |

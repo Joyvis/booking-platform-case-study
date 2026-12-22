@@ -33,14 +33,14 @@ flowchart LR
 ## Do commit à produção
 
 ```mermaid
-flowchart LR
+flowchart TB
   PR[Pull request] --> CI[Verificações de CI]
   CI --> MG[Merge na main]
-  MG --> IMG[Imagem construída e<br/>publicada por commit]
-  IMG --> PRO[Promoção<br/>par frontend + backend]
-  PRO --> J{Suítes completas e<br/>jornadas no navegador<br/>nas imagens promovidas}
+  MG --> IMG[Imagem por commit]
+  IMG --> PRO[Promoção de um par frontend + backend]
+  PRO --> J{Suítes completas e jornadas no navegador}
   J -->|verde| DEP[Deploy pelo SHA do commit]
-  J -->|vermelho| EV[Evidências da falha<br/>salvas para diagnóstico]
+  J -->|vermelho| EV[Evidências da falha salvas]
 ```
 
 **Todo pull request** roda, entre outras verificações: lint e formatação, o build, testes

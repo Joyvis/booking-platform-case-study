@@ -28,11 +28,11 @@ their customers, not sign-ups or page views.
 ## From idea to measured outcome
 
 ```mermaid
-flowchart LR
-  H[Idea as a hypothesis<br/>expected effect + metric + deadline] --> S[Success signals and<br/>kill/adjust thresholds]
-  S --> B[Baseline recorded<br/>before the change]
+flowchart TB
+  H[Hypothesis with metric and deadline] --> S[Success signals and thresholds]
+  S --> B[Baseline before the change]
   B --> SH[Ship]
-  SH --> M[Measure<br/>product analytics + database counts]
+  SH --> M[Measure: analytics and database]
   M --> R{Review}
   R -->|on target| C[Continue]
   R -->|partly| A[Adjust]
