@@ -8,20 +8,19 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 ## Produção
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
-  U[Usuários] --> CF[Cloudflare]
-  CF --> CA[Caddy]
-  subgraph Host[Servidor de tamanho fixo]
-    CA --> FE[Frontend]
-    CA --> BE[API do backend]
+  U["&nbsp;&nbsp;Usuários&nbsp;&nbsp;"] --> CF["&nbsp;&nbsp;Cloudflare&nbsp;&nbsp;"]
+  CF --> CA["&nbsp;&nbsp;Caddy&nbsp;&nbsp;"]
+  subgraph Host["&nbsp;&nbsp;Servidor de tamanho fixo&nbsp;&nbsp;"]
+    CA --> FE["&nbsp;&nbsp;Frontend&nbsp;&nbsp;"]
+    CA --> BE["&nbsp;&nbsp;API do backend&nbsp;&nbsp;"]
     BE --> DB[(PostgreSQL)]
-    AL[Grafana Alloy]
+    AL["&nbsp;&nbsp;Grafana Alloy&nbsp;&nbsp;"]
   end
   BE -.->|telemetria| AL
-  AL -.-> GR[Grafana]
+  AL -.-> GR["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
   FE -.->|RUM| GR
-  FE -.->|analytics| PH[PostHog]
+  FE -.->|analytics| PH["&nbsp;&nbsp;PostHog&nbsp;&nbsp;"]
   DB -->|dump diário| S3[(Backups)]
 ```
 
@@ -34,15 +33,14 @@ flowchart LR
 ## Do commit à produção
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
-  PR[Pull request] --> CI[Verificações de CI]
-  CI --> MG[Merge na main]
-  MG --> IMG[Imagem por commit]
-  IMG --> PRO[Promoção de um par frontend + backend]
-  PRO --> J{Suítes completas e jornadas no navegador}
-  J -->|verde| DEP[Deploy pelo SHA do commit]
-  J -->|vermelho| EV[Evidências da falha salvas]
+  PR["&nbsp;&nbsp;Pull request&nbsp;&nbsp;"] --> CI["&nbsp;&nbsp;Verificações de CI&nbsp;&nbsp;"]
+  CI --> MG["&nbsp;&nbsp;Merge na main&nbsp;&nbsp;"]
+  MG --> IMG["&nbsp;&nbsp;Imagem por commit&nbsp;&nbsp;"]
+  IMG --> PRO["&nbsp;&nbsp;Promoção de um par frontend + backend&nbsp;&nbsp;"]
+  PRO --> J{"&nbsp;&nbsp;Suítes completas e jornadas no navegador&nbsp;&nbsp;"}
+  J -->|verde| DEP["&nbsp;&nbsp;Deploy pelo SHA do commit&nbsp;&nbsp;"]
+  J -->|vermelho| EV["&nbsp;&nbsp;Evidências da falha salvas&nbsp;&nbsp;"]
 ```
 
 **Todo pull request** roda lint, o build, os testes afetados pela mudança, a verificação do

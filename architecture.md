@@ -5,16 +5,15 @@
 ## System overview
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
-  C[Customers] --> FE[Next.js frontend]
-  O[Owners and staff] --> FE
-  FE -->|typed client| BE[NestJS API]
+  C["&nbsp;&nbsp;Customers&nbsp;&nbsp;"] --> FE["&nbsp;&nbsp;Next.js frontend&nbsp;&nbsp;"]
+  O["&nbsp;&nbsp;Owners and staff&nbsp;&nbsp;"] --> FE
+  FE -->|typed client| BE["&nbsp;&nbsp;NestJS API&nbsp;&nbsp;"]
   BE --> DB[(PostgreSQL)]
-  BE --> WA[WhatsApp]
-  BE --> PAY[Stripe]
-  BE --> ST[File storage]
-  BE -.->|telemetry| OBS[Grafana]
+  BE --> WA["&nbsp;&nbsp;WhatsApp&nbsp;&nbsp;"]
+  BE --> PAY["&nbsp;&nbsp;Stripe&nbsp;&nbsp;"]
+  BE --> ST["&nbsp;&nbsp;File storage&nbsp;&nbsp;"]
+  BE -.->|telemetry| OBS["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
   FE -.->|telemetry| OBS
 ```
 
@@ -29,7 +28,6 @@ flowchart LR
 ## Bounded contexts
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   catalog --> tenancy
   scheduling --> catalog
@@ -79,12 +77,11 @@ Rules that keep the map honest:
 ## Contract between frontend and backend
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
-  C[Backend code] -->|emits| O[openapi.json]
-  O -->|generates| T[Frontend types]
-  O --> G{Matches code?}
-  G -->|no| F[CI fails]
+  C["&nbsp;&nbsp;Backend code&nbsp;&nbsp;"] -->|emits| O["&nbsp;&nbsp;openapi.json&nbsp;&nbsp;"]
+  O -->|generates| T["&nbsp;&nbsp;Frontend types&nbsp;&nbsp;"]
+  O --> G{"&nbsp;&nbsp;Matches code?&nbsp;&nbsp;"}
+  G -->|no| F["&nbsp;&nbsp;CI fails&nbsp;&nbsp;"]
 ```
 
 - The API contract is generated from the backend code, never written by hand.

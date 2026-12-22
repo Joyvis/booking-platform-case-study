@@ -8,20 +8,19 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 ## Production
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
-  U[Users] --> CF[Cloudflare]
-  CF --> CA[Caddy]
-  subgraph Host[Fixed-size host]
-    CA --> FE[Frontend]
-    CA --> BE[Backend API]
+  U["&nbsp;&nbsp;Users&nbsp;&nbsp;"] --> CF["&nbsp;&nbsp;Cloudflare&nbsp;&nbsp;"]
+  CF --> CA["&nbsp;&nbsp;Caddy&nbsp;&nbsp;"]
+  subgraph Host["&nbsp;&nbsp;Fixed-size host&nbsp;&nbsp;"]
+    CA --> FE["&nbsp;&nbsp;Frontend&nbsp;&nbsp;"]
+    CA --> BE["&nbsp;&nbsp;Backend API&nbsp;&nbsp;"]
     BE --> DB[(PostgreSQL)]
-    AL[Grafana Alloy]
+    AL["&nbsp;&nbsp;Grafana Alloy&nbsp;&nbsp;"]
   end
   BE -.->|telemetry| AL
-  AL -.-> GR[Grafana]
+  AL -.-> GR["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
   FE -.->|RUM| GR
-  FE -.->|analytics| PH[PostHog]
+  FE -.->|analytics| PH["&nbsp;&nbsp;PostHog&nbsp;&nbsp;"]
   DB -->|daily dump| S3[(Backups)]
 ```
 
@@ -34,15 +33,14 @@ flowchart LR
 ## From commit to production
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
-  PR[Pull request] --> CI[CI checks]
-  CI --> MG[Merge to main]
-  MG --> IMG[Image per commit]
-  IMG --> PRO[Promote a frontend + backend pair]
-  PRO --> J{Full suites and browser journeys}
-  J -->|green| DEP[Deploy by commit SHA]
-  J -->|red| EV[Failure evidence saved]
+  PR["&nbsp;&nbsp;Pull request&nbsp;&nbsp;"] --> CI["&nbsp;&nbsp;CI checks&nbsp;&nbsp;"]
+  CI --> MG["&nbsp;&nbsp;Merge to main&nbsp;&nbsp;"]
+  MG --> IMG["&nbsp;&nbsp;Image per commit&nbsp;&nbsp;"]
+  IMG --> PRO["&nbsp;&nbsp;Promote a frontend + backend pair&nbsp;&nbsp;"]
+  PRO --> J{"&nbsp;&nbsp;Full suites and browser journeys&nbsp;&nbsp;"}
+  J -->|green| DEP["&nbsp;&nbsp;Deploy by commit SHA&nbsp;&nbsp;"]
+  J -->|red| EV["&nbsp;&nbsp;Failure evidence saved&nbsp;&nbsp;"]
 ```
 
 **Every pull request** runs lint, the build, the tests the change affects, the API contract

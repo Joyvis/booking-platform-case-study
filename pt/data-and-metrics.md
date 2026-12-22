@@ -28,16 +28,15 @@ entregue aos negócios e aos seus clientes, não cadastros ou visitas à página
 ## Da ideia ao resultado medido
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
-  H[Hipótese com métrica e prazo] --> S[Sinais de sucesso e limites]
-  S --> B[Linha de base antes da mudança]
-  B --> SH[Lançamento]
-  SH --> M[Medição: analytics e banco]
-  M --> R{Revisão}
-  R -->|na meta| C[Continuar]
-  R -->|em parte| A[Ajustar]
-  R -->|fora da meta| X[Parar]
+  H["&nbsp;&nbsp;Hipótese com métrica e prazo&nbsp;&nbsp;"] --> S["&nbsp;&nbsp;Sinais de sucesso e limites&nbsp;&nbsp;"]
+  S --> B["&nbsp;&nbsp;Linha de base antes da mudança&nbsp;&nbsp;"]
+  B --> SH["&nbsp;&nbsp;Lançamento&nbsp;&nbsp;"]
+  SH --> M["&nbsp;&nbsp;Medição: analytics e banco&nbsp;&nbsp;"]
+  M --> R{"&nbsp;&nbsp;Revisão&nbsp;&nbsp;"}
+  R -->|na meta| C["&nbsp;&nbsp;Continuar&nbsp;&nbsp;"]
+  R -->|em parte| A["&nbsp;&nbsp;Ajustar&nbsp;&nbsp;"]
+  R -->|fora da meta| X["&nbsp;&nbsp;Parar&nbsp;&nbsp;"]
 ```
 
 - **Sinais de sucesso com números.** Cada iniciativa declara seu sinal principal, metas do funil,

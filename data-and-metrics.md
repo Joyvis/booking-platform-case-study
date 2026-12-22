@@ -28,16 +28,15 @@ their customers, not sign-ups or page views.
 ## From idea to measured outcome
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
-  H[Hypothesis with metric and deadline] --> S[Success signals and thresholds]
-  S --> B[Baseline before the change]
-  B --> SH[Ship]
-  SH --> M[Measure: analytics and database]
-  M --> R{Review}
-  R -->|on target| C[Continue]
-  R -->|partly| A[Adjust]
-  R -->|off target| X[Stop]
+  H["&nbsp;&nbsp;Hypothesis with metric and deadline&nbsp;&nbsp;"] --> S["&nbsp;&nbsp;Success signals and thresholds&nbsp;&nbsp;"]
+  S --> B["&nbsp;&nbsp;Baseline before the change&nbsp;&nbsp;"]
+  B --> SH["&nbsp;&nbsp;Ship&nbsp;&nbsp;"]
+  SH --> M["&nbsp;&nbsp;Measure: analytics and database&nbsp;&nbsp;"]
+  M --> R{"&nbsp;&nbsp;Review&nbsp;&nbsp;"}
+  R -->|on target| C["&nbsp;&nbsp;Continue&nbsp;&nbsp;"]
+  R -->|partly| A["&nbsp;&nbsp;Adjust&nbsp;&nbsp;"]
+  R -->|off target| X["&nbsp;&nbsp;Stop&nbsp;&nbsp;"]
 ```
 
 - **Success signals with numbers.** Each initiative declares its primary signal, funnel

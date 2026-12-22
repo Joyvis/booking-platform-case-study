@@ -9,17 +9,16 @@ what they built matches the specification, and measures where the process itself
 ## From idea to production
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
-  I[Idea] --> D[Domain document]
-  D --> Q[Questions become decisions]
-  Q --> B[Sized issues]
-  B --> W[Agents implement]
-  W --> R[Two AI reviews]
-  R --> C{CI green?}
-  C -->|yes| M[Merge]
+  I["&nbsp;&nbsp;Idea&nbsp;&nbsp;"] --> D["&nbsp;&nbsp;Domain document&nbsp;&nbsp;"]
+  D --> Q["&nbsp;&nbsp;Questions become decisions&nbsp;&nbsp;"]
+  Q --> B["&nbsp;&nbsp;Sized issues&nbsp;&nbsp;"]
+  B --> W["&nbsp;&nbsp;Agents implement&nbsp;&nbsp;"]
+  W --> R["&nbsp;&nbsp;Two AI reviews&nbsp;&nbsp;"]
+  R --> C{"&nbsp;&nbsp;CI green?&nbsp;&nbsp;"}
+  C -->|yes| M["&nbsp;&nbsp;Merge&nbsp;&nbsp;"]
   C -->|no| W
-  M --> P[Promote to production]
+  M --> P["&nbsp;&nbsp;Promote to production&nbsp;&nbsp;"]
 ```
 
 Each stage has a defined input and output. A feature starts as a domain document, every
@@ -40,12 +39,11 @@ that proves one **cites it by id**. A generated **spec mirror** puts each criter
 the spec, beside the tests that prove it.
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
-  AC[Criterion AC3 in the spec] --> T[Test title cites AC3]
-  T --> SM[Spec mirror]
-  SM --> CK{All proven?}
-  CK -->|no| F[CI fails]
+  AC["&nbsp;&nbsp;Criterion AC3 in the spec&nbsp;&nbsp;"] --> T["&nbsp;&nbsp;Test title cites AC3&nbsp;&nbsp;"]
+  T --> SM["&nbsp;&nbsp;Spec mirror&nbsp;&nbsp;"]
+  SM --> CK{"&nbsp;&nbsp;All proven?&nbsp;&nbsp;"}
+  CK -->|no| F["&nbsp;&nbsp;CI fails&nbsp;&nbsp;"]
 ```
 
 | Pilot scope (current) | |
