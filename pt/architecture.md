@@ -4,7 +4,18 @@
 
 ## Visão geral do sistema
 
-<p align="center"><img src="../diagrams/architecture-1-pt.png" alt="Diagrama: Visão geral do sistema" width="760"></p>
+```mermaid
+flowchart LR
+  C["Clientes"] --> FE["Next.js<br/>frontend"]
+  O["Dono e<br/>equipe"] --> FE
+  FE -->|cliente<br/>tipado| BE["NestJS API"]
+  BE --> DB[("PostgreSQL")]
+  BE --> WA["WhatsApp"]
+  BE --> PAY["Stripe"]
+  BE --> ST["Arquivos"]
+  BE -.->|telemetria| OBS["Grafana"]
+  FE -.->|telemetria| OBS
+```
 
 - **Um backend, um frontend, um banco.** Um monólito modular: as fronteiras vivem dentro do
   código, garantidas por regras e por lint, sem o custo de operar muitos serviços.
@@ -16,7 +27,23 @@
 
 ## Contextos delimitados
 
-<p align="center"><img src="../diagrams/architecture-2-pt.png" alt="Diagrama: Contextos delimitados" width="760"></p>
+```mermaid
+flowchart TB
+  catalog --> tenancy
+  scheduling --> catalog
+  commerce --> scheduling
+  commerce --> payments
+  commerce --> subscription
+  commerce --> packages
+  subscription --> payments
+  packages --> payments
+  shop --> scheduling
+  shop --> subscription
+  shop --> packages
+  commerce -. eventos de<br/>agendamento .-> notifications
+  commerce -. venda<br/>concluída .-> inventory
+  payments -. assinatura<br/>ativada .-> subscription
+```
 
 | Contexto | Responsável por |
 |---|---|
@@ -51,7 +78,13 @@ Regras que mantêm o mapa fiel:
 
 ## Contrato entre frontend e backend
 
-<p align="center"><img src="../diagrams/architecture-3-pt.png" alt="Diagrama: Contrato entre frontend e backend" width="760"></p>
+```mermaid
+flowchart LR
+  C["Código do<br/>backend"] -->|gera| O["openapi.json"]
+  O -->|gera| T["Tipos do<br/>frontend"]
+  O --> G{"Bate com o<br/>código?"}
+  G -->|no| F["CI falha"]
+```
 
 - O contrato da API é gerado a partir do código do backend, nunca escrito à mão.
 - O frontend gera seus tipos a partir desse contrato, então uma mudança incompatível quebra no

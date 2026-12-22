@@ -4,7 +4,18 @@
 
 ## System overview
 
-<p align="center"><img src="diagrams/architecture-1-en.png" alt="Diagram: System overview" width="760"></p>
+```mermaid
+flowchart LR
+  C["Customers"] --> FE["Next.js<br/>frontend"]
+  O["Owners and<br/>staff"] --> FE
+  FE -->|typed<br/>client| BE["NestJS API"]
+  BE --> DB[("PostgreSQL")]
+  BE --> WA["WhatsApp"]
+  BE --> PAY["Stripe"]
+  BE --> ST["File<br/>storage"]
+  BE -.->|telemetry| OBS["Grafana"]
+  FE -.->|telemetry| OBS
+```
 
 - **One backend, one frontend, one database.** A modular monolith: the boundaries live inside
   the code, enforced by rules and lint guards, without the cost of running many services.
@@ -16,7 +27,23 @@
 
 ## Bounded contexts
 
-<p align="center"><img src="diagrams/architecture-2-en.png" alt="Diagram: Bounded contexts" width="760"></p>
+```mermaid
+flowchart TB
+  catalog --> tenancy
+  scheduling --> catalog
+  commerce --> scheduling
+  commerce --> payments
+  commerce --> subscription
+  commerce --> packages
+  subscription --> payments
+  packages --> payments
+  shop --> scheduling
+  shop --> subscription
+  shop --> packages
+  commerce -. booking<br/>events .-> notifications
+  commerce -. sale<br/>completed .-> inventory
+  payments -. subscription<br/>activated .-> subscription
+```
 
 | Context | Owns |
 |---|---|
@@ -49,7 +76,13 @@ Rules that keep the map honest:
 
 ## Contract between frontend and backend
 
-<p align="center"><img src="diagrams/architecture-3-en.png" alt="Diagram: Contract between frontend and backend" width="760"></p>
+```mermaid
+flowchart LR
+  C["Backend<br/>code"] -->|emits| O["openapi.json"]
+  O -->|generates| T["Frontend<br/>types"]
+  O --> G{"Matches<br/>code?"}
+  G -->|no| F["CI fails"]
+```
 
 - The API contract is generated from the backend code, never written by hand.
 - The frontend generates its types from that contract, so a breaking change fails at build

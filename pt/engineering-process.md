@@ -9,7 +9,18 @@ próprio processo falha.
 
 ## Da ideia à produção
 
-<p align="center"><img src="../diagrams/engineering-process-1-pt.png" alt="Diagrama: Da ideia à produção" width="248"></p>
+```mermaid
+flowchart TB
+  I["Ideia"] --> D["Documento<br/>de domínio"]
+  D --> Q["Dúvidas<br/>viram<br/>decisões"]
+  Q --> B["Issues<br/>dimensionadas"]
+  B --> W["Agentes<br/>implementam"]
+  W --> R["Duas<br/>revisões<br/>por IA"]
+  R --> C{"CI verde?"}
+  C -->|sim| M["Merge"]
+  C -->|não| W
+  M --> P["Promoção<br/>para<br/>produção"]
+```
 
 Cada etapa tem entrada e saída definidas. Uma funcionalidade começa como documento de domínio,
 toda ambiguidade vira uma pergunta respondida pelo dono do produto e registrada como decisão, e só
@@ -27,7 +38,13 @@ Todo requisito funcional termina como critérios de aceite no seu documento de d
 teste que prova um deles **o cita pelo id**. Um **espelho da especificação**, gerado
 automaticamente, coloca cada critério, citado da especificação, ao lado dos testes que o provam.
 
-<p align="center"><img src="../diagrams/engineering-process-2-pt.png" alt="Diagrama: Requisitos ligados aos testes" width="760"></p>
+```mermaid
+flowchart LR
+  AC["Critério<br/>AC3 na<br/>especificação"] --> T["Título do<br/>teste cita<br/>AC3"]
+  T --> SM["Espelho da<br/>especificação"]
+  SM --> CK{"Tudo<br/>provado?"}
+  CK -->|não| F["CI falha"]
+```
 
 | Escopo do piloto (atual) | |
 |---|---|

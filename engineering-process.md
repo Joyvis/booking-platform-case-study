@@ -8,7 +8,18 @@ what they built matches the specification, and measures where the process itself
 
 ## From idea to production
 
-<p align="center"><img src="diagrams/engineering-process-1-en.png" alt="Diagram: From idea to production" width="246"></p>
+```mermaid
+flowchart TB
+  I["Idea"] --> D["Domain<br/>document"]
+  D --> Q["Questions<br/>become<br/>decisions"]
+  Q --> B["Sized<br/>issues"]
+  B --> W["Agents<br/>implement"]
+  W --> R["Two AI<br/>reviews"]
+  R --> C{"CI green?"}
+  C -->|yes| M["Merge"]
+  C -->|no| W
+  M --> P["Promote to<br/>production"]
+```
 
 Each stage has a defined input and output. A feature starts as a domain document, every
 ambiguity becomes a question answered by the product owner and recorded as a decision, and only
@@ -27,7 +38,13 @@ Every functional requirement ends as acceptance criteria in its domain document,
 that proves one **cites it by id**. A generated **spec mirror** puts each criterion, quoted from
 the spec, beside the tests that prove it.
 
-<p align="center"><img src="diagrams/engineering-process-2-en.png" alt="Diagram: Requirements traced to tests" width="760"></p>
+```mermaid
+flowchart LR
+  AC["Criterion<br/>AC3 in the<br/>spec"] --> T["Test title<br/>cites AC3"]
+  T --> SM["Spec<br/>mirror"]
+  SM --> CK{"All<br/>proven?"}
+  CK -->|no| F["CI fails"]
+```
 
 | Pilot scope (current) | |
 |---|---|

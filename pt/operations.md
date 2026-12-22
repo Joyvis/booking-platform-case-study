@@ -7,7 +7,22 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 
 ## Produção
 
-<p align="center"><img src="../diagrams/operations-1-pt.png" alt="Diagrama: Produção" width="760"></p>
+```mermaid
+flowchart LR
+  U["Usuários"] --> CF["Cloudflare"]
+  CF --> CA["Caddy"]
+  subgraph Host["Servidor<br/>de tamanho<br/>fixo"]
+    CA --> FE["Frontend"]
+    CA --> BE["API do<br/>backend"]
+    BE --> DB[("PostgreSQL")]
+    AL["Grafana<br/>Alloy"]
+  end
+  BE -.->|telemetria| AL
+  AL -.-> GR["Grafana"]
+  FE -.->|RUM| GR
+  FE -.->|analytics| PH["PostHog"]
+  DB -->|dump<br/>diário| S3[("Backups")]
+```
 
 - **Tamanho fixo de propósito.** Sem escalonamento automático: ataques de volume param na borda,
   e limites por IP protegem a API, com limites mais rígidos nos endpoints públicos. Um pico de
@@ -17,7 +32,16 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 
 ## Do commit à produção
 
-<p align="center"><img src="../diagrams/operations-2-pt.png" alt="Diagrama: Do commit à produção" width="360"></p>
+```mermaid
+flowchart TB
+  PR["Pull<br/>request"] --> CI["Verificações<br/>de CI"]
+  CI --> MG["Merge na<br/>main"]
+  MG --> IMG["Imagem por<br/>commit"]
+  IMG --> PRO["Promoção<br/>de um par<br/>frontend +<br/>backend"]
+  PRO --> J{"Suítes<br/>completas<br/>e jornadas<br/>no<br/>navegador"}
+  J -->|verde| DEP["Deploy<br/>pelo SHA<br/>do commit"]
+  J -->|vermelho| EV["Evidências<br/>da falha<br/>salvas"]
+```
 
 **Todo pull request** roda lint, o build, os testes afetados pela mudança, a verificação do
 contrato da API e o espelho da especificação, entre outras verificações.

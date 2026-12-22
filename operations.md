@@ -7,7 +7,22 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 
 ## Production
 
-<p align="center"><img src="diagrams/operations-1-en.png" alt="Diagram: Production" width="760"></p>
+```mermaid
+flowchart LR
+  U["Users"] --> CF["Cloudflare"]
+  CF --> CA["Caddy"]
+  subgraph Host["Fixed-size<br/>host"]
+    CA --> FE["Frontend"]
+    CA --> BE["Backend<br/>API"]
+    BE --> DB[("PostgreSQL")]
+    AL["Grafana<br/>Alloy"]
+  end
+  BE -.->|telemetry| AL
+  AL -.-> GR["Grafana"]
+  FE -.->|RUM| GR
+  FE -.->|analytics| PH["PostHog"]
+  DB -->|daily dump| S3[("Backups")]
+```
 
 - **Fixed size on purpose.** No autoscaling: volumetric attacks stop at the edge, and per-IP rate
   limits protect the API, with stricter caps on public endpoints. A traffic spike cannot become
@@ -17,7 +32,16 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 
 ## From commit to production
 
-<p align="center"><img src="diagrams/operations-2-en.png" alt="Diagram: From commit to production" width="360"></p>
+```mermaid
+flowchart TB
+  PR["Pull<br/>request"] --> CI["CI checks"]
+  CI --> MG["Merge to<br/>main"]
+  MG --> IMG["Image per<br/>commit"]
+  IMG --> PRO["Promote a<br/>frontend +<br/>backend<br/>pair"]
+  PRO --> J{"Full<br/>suites and<br/>browser<br/>journeys"}
+  J -->|green| DEP["Deploy by<br/>commit SHA"]
+  J -->|red| EV["Failure<br/>evidence<br/>saved"]
+```
 
 **Every pull request** runs lint, the build, the tests the change affects, the API contract
 check and the spec mirror, among other guards.

@@ -27,7 +27,17 @@ their customers, not sign-ups or page views.
 
 ## From idea to measured outcome
 
-<p align="center"><img src="diagrams/data-and-metrics-1-en.png" alt="Diagram: From idea to measured outcome" width="552"></p>
+```mermaid
+flowchart TB
+  H["Hypothesis<br/>with<br/>metric and<br/>deadline"] --> S["Success<br/>signals<br/>and<br/>thresholds"]
+  S --> B["Baseline<br/>before the<br/>change"]
+  B --> SH["Ship"]
+  SH --> M["Measure:<br/>analytics<br/>and<br/>database"]
+  M --> R{"Review"}
+  R -->|on target| C["Continue"]
+  R -->|partly| A["Adjust"]
+  R -->|off target| X["Stop"]
+```
 
 - **Success signals with numbers.** Each initiative declares its primary signal, funnel
   targets, guardrails and a kill/adjust rule. Example from the launch plan: sign-up completion
