@@ -9,18 +9,7 @@ próprio processo falha.
 
 ## Da ideia à produção
 
-```mermaid
-flowchart TB
-  I["&nbsp;&nbsp;Ideia&nbsp;&nbsp;"] --> D["&nbsp;&nbsp;Documento de domínio&nbsp;&nbsp;"]
-  D --> Q["&nbsp;&nbsp;Dúvidas viram decisões&nbsp;&nbsp;"]
-  Q --> B["&nbsp;&nbsp;Issues dimensionadas&nbsp;&nbsp;"]
-  B --> W["&nbsp;&nbsp;Agentes implementam&nbsp;&nbsp;"]
-  W --> R["&nbsp;&nbsp;Duas revisões por IA&nbsp;&nbsp;"]
-  R --> C{"&nbsp;&nbsp;CI verde?&nbsp;&nbsp;"}
-  C -->|sim| M["&nbsp;&nbsp;Merge&nbsp;&nbsp;"]
-  C -->|não| W
-  M --> P["&nbsp;&nbsp;Promoção para produção&nbsp;&nbsp;"]
-```
+<img src="../diagrams/engineering-process-1-pt.png" alt="Diagrama: Da ideia à produção" width="248">
 
 Cada etapa tem entrada e saída definidas. Uma funcionalidade começa como documento de domínio,
 toda ambiguidade vira uma pergunta respondida pelo dono do produto e registrada como decisão, e só
@@ -38,13 +27,7 @@ Todo requisito funcional termina como critérios de aceite no seu documento de d
 teste que prova um deles **o cita pelo id**. Um **espelho da especificação**, gerado
 automaticamente, coloca cada critério, citado da especificação, ao lado dos testes que o provam.
 
-```mermaid
-flowchart LR
-  AC["&nbsp;&nbsp;Critério AC3 na especificação&nbsp;&nbsp;"] --> T["&nbsp;&nbsp;Título do teste cita AC3&nbsp;&nbsp;"]
-  T --> SM["&nbsp;&nbsp;Espelho da especificação&nbsp;&nbsp;"]
-  SM --> CK{"&nbsp;&nbsp;Tudo provado?&nbsp;&nbsp;"}
-  CK -->|não| F["&nbsp;&nbsp;CI falha&nbsp;&nbsp;"]
-```
+<img src="../diagrams/engineering-process-2-pt.png" alt="Diagrama: Requisitos ligados aos testes" width="760">
 
 | Escopo do piloto (atual) | |
 |---|---|

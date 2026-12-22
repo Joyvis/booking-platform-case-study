@@ -4,18 +4,7 @@
 
 ## System overview
 
-```mermaid
-flowchart LR
-  C["&nbsp;&nbsp;Customers&nbsp;&nbsp;"] --> FE["&nbsp;&nbsp;Next.js frontend&nbsp;&nbsp;"]
-  O["&nbsp;&nbsp;Owners and staff&nbsp;&nbsp;"] --> FE
-  FE -->|typed client| BE["&nbsp;&nbsp;NestJS API&nbsp;&nbsp;"]
-  BE --> DB[(PostgreSQL)]
-  BE --> WA["&nbsp;&nbsp;WhatsApp&nbsp;&nbsp;"]
-  BE --> PAY["&nbsp;&nbsp;Stripe&nbsp;&nbsp;"]
-  BE --> ST["&nbsp;&nbsp;File storage&nbsp;&nbsp;"]
-  BE -.->|telemetry| OBS["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
-  FE -.->|telemetry| OBS
-```
+<img src="diagrams/architecture-1-en.png" alt="Diagram: System overview" width="760">
 
 - **One backend, one frontend, one database.** A modular monolith: the boundaries live inside
   the code, enforced by rules and lint guards, without the cost of running many services.
@@ -27,23 +16,7 @@ flowchart LR
 
 ## Bounded contexts
 
-```mermaid
-flowchart TB
-  catalog --> tenancy
-  scheduling --> catalog
-  commerce --> scheduling
-  commerce --> payments
-  commerce --> subscription
-  commerce --> packages
-  subscription --> payments
-  packages --> payments
-  shop --> scheduling
-  shop --> subscription
-  shop --> packages
-  commerce -. booking events .-> notifications
-  commerce -. sale completed .-> inventory
-  payments -. subscription activated .-> subscription
-```
+<img src="diagrams/architecture-2-en.png" alt="Diagram: Bounded contexts" width="760">
 
 | Context | Owns |
 |---|---|
@@ -76,13 +49,7 @@ Rules that keep the map honest:
 
 ## Contract between frontend and backend
 
-```mermaid
-flowchart LR
-  C["&nbsp;&nbsp;Backend code&nbsp;&nbsp;"] -->|emits| O["&nbsp;&nbsp;openapi.json&nbsp;&nbsp;"]
-  O -->|generates| T["&nbsp;&nbsp;Frontend types&nbsp;&nbsp;"]
-  O --> G{"&nbsp;&nbsp;Matches code?&nbsp;&nbsp;"}
-  G -->|no| F["&nbsp;&nbsp;CI fails&nbsp;&nbsp;"]
-```
+<img src="diagrams/architecture-3-en.png" alt="Diagram: Contract between frontend and backend" width="760">
 
 - The API contract is generated from the backend code, never written by hand.
 - The frontend generates its types from that contract, so a breaking change fails at build

@@ -4,18 +4,7 @@
 
 ## Visão geral do sistema
 
-```mermaid
-flowchart LR
-  C["&nbsp;&nbsp;Clientes&nbsp;&nbsp;"] --> FE["&nbsp;&nbsp;Next.js frontend&nbsp;&nbsp;"]
-  O["&nbsp;&nbsp;Dono e equipe&nbsp;&nbsp;"] --> FE
-  FE -->|cliente tipado| BE["&nbsp;&nbsp;NestJS API&nbsp;&nbsp;"]
-  BE --> DB[(PostgreSQL)]
-  BE --> WA["&nbsp;&nbsp;WhatsApp&nbsp;&nbsp;"]
-  BE --> PAY["&nbsp;&nbsp;Stripe&nbsp;&nbsp;"]
-  BE --> ST["&nbsp;&nbsp;Arquivos&nbsp;&nbsp;"]
-  BE -.->|telemetria| OBS["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
-  FE -.->|telemetria| OBS
-```
+<img src="../diagrams/architecture-1-pt.png" alt="Diagrama: Visão geral do sistema" width="760">
 
 - **Um backend, um frontend, um banco.** Um monólito modular: as fronteiras vivem dentro do
   código, garantidas por regras e por lint, sem o custo de operar muitos serviços.
@@ -27,23 +16,7 @@ flowchart LR
 
 ## Contextos delimitados
 
-```mermaid
-flowchart TB
-  catalog --> tenancy
-  scheduling --> catalog
-  commerce --> scheduling
-  commerce --> payments
-  commerce --> subscription
-  commerce --> packages
-  subscription --> payments
-  packages --> payments
-  shop --> scheduling
-  shop --> subscription
-  shop --> packages
-  commerce -. eventos de agendamento .-> notifications
-  commerce -. venda concluída .-> inventory
-  payments -. assinatura ativada .-> subscription
-```
+<img src="../diagrams/architecture-2-pt.png" alt="Diagrama: Contextos delimitados" width="760">
 
 | Contexto | Responsável por |
 |---|---|
@@ -78,13 +51,7 @@ Regras que mantêm o mapa fiel:
 
 ## Contrato entre frontend e backend
 
-```mermaid
-flowchart LR
-  C["&nbsp;&nbsp;Código do backend&nbsp;&nbsp;"] -->|gera| O["&nbsp;&nbsp;openapi.json&nbsp;&nbsp;"]
-  O -->|gera| T["&nbsp;&nbsp;Tipos do frontend&nbsp;&nbsp;"]
-  O --> G{"&nbsp;&nbsp;Bate com o código?&nbsp;&nbsp;"}
-  G -->|no| F["&nbsp;&nbsp;CI falha&nbsp;&nbsp;"]
-```
+<img src="../diagrams/architecture-3-pt.png" alt="Diagrama: Contrato entre frontend e backend" width="760">
 
 - O contrato da API é gerado a partir do código do backend, nunca escrito à mão.
 - O frontend gera seus tipos a partir desse contrato, então uma mudança incompatível quebra no

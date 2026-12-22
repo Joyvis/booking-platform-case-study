@@ -8,18 +8,7 @@ what they built matches the specification, and measures where the process itself
 
 ## From idea to production
 
-```mermaid
-flowchart TB
-  I["&nbsp;&nbsp;Idea&nbsp;&nbsp;"] --> D["&nbsp;&nbsp;Domain document&nbsp;&nbsp;"]
-  D --> Q["&nbsp;&nbsp;Questions become decisions&nbsp;&nbsp;"]
-  Q --> B["&nbsp;&nbsp;Sized issues&nbsp;&nbsp;"]
-  B --> W["&nbsp;&nbsp;Agents implement&nbsp;&nbsp;"]
-  W --> R["&nbsp;&nbsp;Two AI reviews&nbsp;&nbsp;"]
-  R --> C{"&nbsp;&nbsp;CI green?&nbsp;&nbsp;"}
-  C -->|yes| M["&nbsp;&nbsp;Merge&nbsp;&nbsp;"]
-  C -->|no| W
-  M --> P["&nbsp;&nbsp;Promote to production&nbsp;&nbsp;"]
-```
+<img src="diagrams/engineering-process-1-en.png" alt="Diagram: From idea to production" width="246">
 
 Each stage has a defined input and output. A feature starts as a domain document, every
 ambiguity becomes a question answered by the product owner and recorded as a decision, and only
@@ -38,13 +27,7 @@ Every functional requirement ends as acceptance criteria in its domain document,
 that proves one **cites it by id**. A generated **spec mirror** puts each criterion, quoted from
 the spec, beside the tests that prove it.
 
-```mermaid
-flowchart LR
-  AC["&nbsp;&nbsp;Criterion AC3 in the spec&nbsp;&nbsp;"] --> T["&nbsp;&nbsp;Test title cites AC3&nbsp;&nbsp;"]
-  T --> SM["&nbsp;&nbsp;Spec mirror&nbsp;&nbsp;"]
-  SM --> CK{"&nbsp;&nbsp;All proven?&nbsp;&nbsp;"}
-  CK -->|no| F["&nbsp;&nbsp;CI fails&nbsp;&nbsp;"]
-```
+<img src="diagrams/engineering-process-2-en.png" alt="Diagram: Requirements traced to tests" width="760">
 
 | Pilot scope (current) | |
 |---|---|

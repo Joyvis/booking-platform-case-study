@@ -7,22 +7,7 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 
 ## Production
 
-```mermaid
-flowchart LR
-  U["&nbsp;&nbsp;Users&nbsp;&nbsp;"] --> CF["&nbsp;&nbsp;Cloudflare&nbsp;&nbsp;"]
-  CF --> CA["&nbsp;&nbsp;Caddy&nbsp;&nbsp;"]
-  subgraph Host["&nbsp;&nbsp;Fixed-size host&nbsp;&nbsp;"]
-    CA --> FE["&nbsp;&nbsp;Frontend&nbsp;&nbsp;"]
-    CA --> BE["&nbsp;&nbsp;Backend API&nbsp;&nbsp;"]
-    BE --> DB[(PostgreSQL)]
-    AL["&nbsp;&nbsp;Grafana Alloy&nbsp;&nbsp;"]
-  end
-  BE -.->|telemetry| AL
-  AL -.-> GR["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
-  FE -.->|RUM| GR
-  FE -.->|analytics| PH["&nbsp;&nbsp;PostHog&nbsp;&nbsp;"]
-  DB -->|daily dump| S3[(Backups)]
-```
+<img src="diagrams/operations-1-en.png" alt="Diagram: Production" width="760">
 
 - **Fixed size on purpose.** No autoscaling: volumetric attacks stop at the edge, and per-IP rate
   limits protect the API, with stricter caps on public endpoints. A traffic spike cannot become
@@ -32,16 +17,7 @@ flowchart LR
 
 ## From commit to production
 
-```mermaid
-flowchart TB
-  PR["&nbsp;&nbsp;Pull request&nbsp;&nbsp;"] --> CI["&nbsp;&nbsp;CI checks&nbsp;&nbsp;"]
-  CI --> MG["&nbsp;&nbsp;Merge to main&nbsp;&nbsp;"]
-  MG --> IMG["&nbsp;&nbsp;Image per commit&nbsp;&nbsp;"]
-  IMG --> PRO["&nbsp;&nbsp;Promote a frontend + backend pair&nbsp;&nbsp;"]
-  PRO --> J{"&nbsp;&nbsp;Full suites and browser journeys&nbsp;&nbsp;"}
-  J -->|green| DEP["&nbsp;&nbsp;Deploy by commit SHA&nbsp;&nbsp;"]
-  J -->|red| EV["&nbsp;&nbsp;Failure evidence saved&nbsp;&nbsp;"]
-```
+<img src="diagrams/operations-2-en.png" alt="Diagram: From commit to production" width="360">
 
 **Every pull request** runs lint, the build, the tests the change affects, the API contract
 check and the spec mirror, among other guards.

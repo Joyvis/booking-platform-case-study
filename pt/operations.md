@@ -7,22 +7,7 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 
 ## Produção
 
-```mermaid
-flowchart LR
-  U["&nbsp;&nbsp;Usuários&nbsp;&nbsp;"] --> CF["&nbsp;&nbsp;Cloudflare&nbsp;&nbsp;"]
-  CF --> CA["&nbsp;&nbsp;Caddy&nbsp;&nbsp;"]
-  subgraph Host["&nbsp;&nbsp;Servidor de tamanho fixo&nbsp;&nbsp;"]
-    CA --> FE["&nbsp;&nbsp;Frontend&nbsp;&nbsp;"]
-    CA --> BE["&nbsp;&nbsp;API do backend&nbsp;&nbsp;"]
-    BE --> DB[(PostgreSQL)]
-    AL["&nbsp;&nbsp;Grafana Alloy&nbsp;&nbsp;"]
-  end
-  BE -.->|telemetria| AL
-  AL -.-> GR["&nbsp;&nbsp;Grafana&nbsp;&nbsp;"]
-  FE -.->|RUM| GR
-  FE -.->|analytics| PH["&nbsp;&nbsp;PostHog&nbsp;&nbsp;"]
-  DB -->|dump diário| S3[(Backups)]
-```
+<img src="../diagrams/operations-1-pt.png" alt="Diagrama: Produção" width="760">
 
 - **Tamanho fixo de propósito.** Sem escalonamento automático: ataques de volume param na borda,
   e limites por IP protegem a API, com limites mais rígidos nos endpoints públicos. Um pico de
@@ -32,16 +17,7 @@ flowchart LR
 
 ## Do commit à produção
 
-```mermaid
-flowchart TB
-  PR["&nbsp;&nbsp;Pull request&nbsp;&nbsp;"] --> CI["&nbsp;&nbsp;Verificações de CI&nbsp;&nbsp;"]
-  CI --> MG["&nbsp;&nbsp;Merge na main&nbsp;&nbsp;"]
-  MG --> IMG["&nbsp;&nbsp;Imagem por commit&nbsp;&nbsp;"]
-  IMG --> PRO["&nbsp;&nbsp;Promoção de um par frontend + backend&nbsp;&nbsp;"]
-  PRO --> J{"&nbsp;&nbsp;Suítes completas e jornadas no navegador&nbsp;&nbsp;"}
-  J -->|verde| DEP["&nbsp;&nbsp;Deploy pelo SHA do commit&nbsp;&nbsp;"]
-  J -->|vermelho| EV["&nbsp;&nbsp;Evidências da falha salvas&nbsp;&nbsp;"]
-```
+<img src="../diagrams/operations-2-pt.png" alt="Diagrama: Do commit à produção" width="360">
 
 **Todo pull request** roda lint, o build, os testes afetados pela mudança, a verificação do
 contrato da API e o espelho da especificação, entre outras verificações.

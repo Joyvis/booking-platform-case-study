@@ -27,17 +27,7 @@ entregue aos negócios e aos seus clientes, não cadastros ou visitas à página
 
 ## Da ideia ao resultado medido
 
-```mermaid
-flowchart TB
-  H["&nbsp;&nbsp;Hipótese com métrica e prazo&nbsp;&nbsp;"] --> S["&nbsp;&nbsp;Sinais de sucesso e limites&nbsp;&nbsp;"]
-  S --> B["&nbsp;&nbsp;Linha de base antes da mudança&nbsp;&nbsp;"]
-  B --> SH["&nbsp;&nbsp;Lançamento&nbsp;&nbsp;"]
-  SH --> M["&nbsp;&nbsp;Medição: analytics e banco&nbsp;&nbsp;"]
-  M --> R{"&nbsp;&nbsp;Revisão&nbsp;&nbsp;"}
-  R -->|na meta| C["&nbsp;&nbsp;Continuar&nbsp;&nbsp;"]
-  R -->|em parte| A["&nbsp;&nbsp;Ajustar&nbsp;&nbsp;"]
-  R -->|fora da meta| X["&nbsp;&nbsp;Parar&nbsp;&nbsp;"]
-```
+<img src="../diagrams/data-and-metrics-1-pt.png" alt="Diagrama: Da ideia ao resultado medido" width="552">
 
 - **Sinais de sucesso com números.** Cada iniciativa declara seu sinal principal, metas do funil,
   limites de segurança e uma regra para ajustar ou parar. Exemplo do plano de lançamento:
