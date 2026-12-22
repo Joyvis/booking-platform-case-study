@@ -28,6 +28,7 @@ entregue aos negócios e aos seus clientes, não cadastros ou visitas à página
 ## Da ideia ao resultado medido
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   H[Hipótese com métrica e prazo] --> S[Sinais de sucesso e limites]
   S --> B[Linha de base antes da mudança]

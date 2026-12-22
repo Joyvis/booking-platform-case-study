@@ -8,6 +8,7 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 ## Produção
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   U[Usuários] --> CF[Cloudflare]
   CF --> CA[Caddy]
@@ -33,6 +34,7 @@ flowchart LR
 ## Do commit à produção
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   PR[Pull request] --> CI[Verificações de CI]
   CI --> MG[Merge na main]

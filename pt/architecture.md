@@ -5,6 +5,7 @@
 ## Visão geral do sistema
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   C[Clientes] --> FE[Next.js frontend]
   O[Dono e equipe] --> FE
@@ -28,6 +29,7 @@ flowchart LR
 ## Contextos delimitados
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   catalog --> tenancy
   scheduling --> catalog
@@ -79,6 +81,7 @@ Regras que mantêm o mapa fiel:
 ## Contrato entre frontend e backend
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   C[Código do backend] -->|gera| O[openapi.json]
   O -->|gera| T[Tipos do frontend]

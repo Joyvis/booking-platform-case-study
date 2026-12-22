@@ -10,6 +10,7 @@ próprio processo falha.
 ## Da ideia à produção
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   I[Ideia] --> D[Documento de domínio]
   D --> Q[Dúvidas viram decisões]
@@ -39,6 +40,7 @@ teste que prova um deles **o cita pelo id**. Um **espelho da especificação**, 
 automaticamente, coloca cada critério, citado da especificação, ao lado dos testes que o provam.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   AC[Critério AC3 na especificação] --> T[Título do teste cita AC3]
   T --> SM[Espelho da especificação]

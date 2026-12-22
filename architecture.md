@@ -5,6 +5,7 @@
 ## System overview
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   C[Customers] --> FE[Next.js frontend]
   O[Owners and staff] --> FE
@@ -28,6 +29,7 @@ flowchart LR
 ## Bounded contexts
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   catalog --> tenancy
   scheduling --> catalog
@@ -77,6 +79,7 @@ Rules that keep the map honest:
 ## Contract between frontend and backend
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   C[Backend code] -->|emits| O[openapi.json]
   O -->|generates| T[Frontend types]

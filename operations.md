@@ -8,6 +8,7 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 ## Production
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   U[Users] --> CF[Cloudflare]
   CF --> CA[Caddy]
@@ -33,6 +34,7 @@ flowchart LR
 ## From commit to production
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   PR[Pull request] --> CI[CI checks]
   CI --> MG[Merge to main]

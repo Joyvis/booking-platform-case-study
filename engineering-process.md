@@ -9,6 +9,7 @@ what they built matches the specification, and measures where the process itself
 ## From idea to production
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   I[Idea] --> D[Domain document]
   D --> Q[Questions become decisions]
@@ -39,6 +40,7 @@ that proves one **cites it by id**. A generated **spec mirror** puts each criter
 the spec, beside the tests that prove it.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart LR
   AC[Criterion AC3 in the spec] --> T[Test title cites AC3]
   T --> SM[Spec mirror]

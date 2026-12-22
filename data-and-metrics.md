@@ -28,6 +28,7 @@ their customers, not sign-ups or page views.
 ## From idea to measured outcome
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false, "padding": 20}}}%%
 flowchart TB
   H[Hypothesis with metric and deadline] --> S[Success signals and thresholds]
   S --> B[Baseline before the change]
