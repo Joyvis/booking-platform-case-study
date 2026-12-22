@@ -7,7 +7,7 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 
 ## Production
 
-<img src="diagrams/operations-1-en.png" alt="Diagram: Production" width="760">
+<p align="center"><img src="diagrams/operations-1-en.png" alt="Diagram: Production" width="760"></p>
 
 - **Fixed size on purpose.** No autoscaling: volumetric attacks stop at the edge, and per-IP rate
   limits protect the API, with stricter caps on public endpoints. A traffic spike cannot become
@@ -17,7 +17,7 @@ bill, with the delivery pipeline, observability and recovery of a larger system.
 
 ## From commit to production
 
-<img src="diagrams/operations-2-en.png" alt="Diagram: From commit to production" width="360">
+<p align="center"><img src="diagrams/operations-2-en.png" alt="Diagram: From commit to production" width="360"></p>
 
 **Every pull request** runs lint, the build, the tests the change affects, the API contract
 check and the spec mirror, among other guards.

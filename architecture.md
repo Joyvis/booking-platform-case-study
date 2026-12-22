@@ -4,7 +4,7 @@
 
 ## System overview
 
-<img src="diagrams/architecture-1-en.png" alt="Diagram: System overview" width="760">
+<p align="center"><img src="diagrams/architecture-1-en.png" alt="Diagram: System overview" width="760"></p>
 
 - **One backend, one frontend, one database.** A modular monolith: the boundaries live inside
   the code, enforced by rules and lint guards, without the cost of running many services.
@@ -16,7 +16,7 @@
 
 ## Bounded contexts
 
-<img src="diagrams/architecture-2-en.png" alt="Diagram: Bounded contexts" width="760">
+<p align="center"><img src="diagrams/architecture-2-en.png" alt="Diagram: Bounded contexts" width="760"></p>
 
 | Context | Owns |
 |---|---|
@@ -49,7 +49,7 @@ Rules that keep the map honest:
 
 ## Contract between frontend and backend
 
-<img src="diagrams/architecture-3-en.png" alt="Diagram: Contract between frontend and backend" width="760">
+<p align="center"><img src="diagrams/architecture-3-en.png" alt="Diagram: Contract between frontend and backend" width="760"></p>
 
 - The API contract is generated from the backend code, never written by hand.
 - The frontend generates its types from that contract, so a breaking change fails at build

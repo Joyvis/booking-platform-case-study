@@ -4,7 +4,7 @@
 
 ## Visão geral do sistema
 
-<img src="../diagrams/architecture-1-pt.png" alt="Diagrama: Visão geral do sistema" width="760">
+<p align="center"><img src="../diagrams/architecture-1-pt.png" alt="Diagrama: Visão geral do sistema" width="760"></p>
 
 - **Um backend, um frontend, um banco.** Um monólito modular: as fronteiras vivem dentro do
   código, garantidas por regras e por lint, sem o custo de operar muitos serviços.
@@ -16,7 +16,7 @@
 
 ## Contextos delimitados
 
-<img src="../diagrams/architecture-2-pt.png" alt="Diagrama: Contextos delimitados" width="760">
+<p align="center"><img src="../diagrams/architecture-2-pt.png" alt="Diagrama: Contextos delimitados" width="760"></p>
 
 | Contexto | Responsável por |
 |---|---|
@@ -51,7 +51,7 @@ Regras que mantêm o mapa fiel:
 
 ## Contrato entre frontend e backend
 
-<img src="../diagrams/architecture-3-pt.png" alt="Diagrama: Contrato entre frontend e backend" width="760">
+<p align="center"><img src="../diagrams/architecture-3-pt.png" alt="Diagrama: Contrato entre frontend e backend" width="760"></p>
 
 - O contrato da API é gerado a partir do código do backend, nunca escrito à mão.
 - O frontend gera seus tipos a partir desse contrato, então uma mudança incompatível quebra no

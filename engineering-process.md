@@ -8,7 +8,7 @@ what they built matches the specification, and measures where the process itself
 
 ## From idea to production
 
-<img src="diagrams/engineering-process-1-en.png" alt="Diagram: From idea to production" width="246">
+<p align="center"><img src="diagrams/engineering-process-1-en.png" alt="Diagram: From idea to production" width="246"></p>
 
 Each stage has a defined input and output. A feature starts as a domain document, every
 ambiguity becomes a question answered by the product owner and recorded as a decision, and only
@@ -27,7 +27,7 @@ Every functional requirement ends as acceptance criteria in its domain document,
 that proves one **cites it by id**. A generated **spec mirror** puts each criterion, quoted from
 the spec, beside the tests that prove it.
 
-<img src="diagrams/engineering-process-2-en.png" alt="Diagram: Requirements traced to tests" width="760">
+<p align="center"><img src="diagrams/engineering-process-2-en.png" alt="Diagram: Requirements traced to tests" width="760"></p>
 
 | Pilot scope (current) | |
 |---|---|

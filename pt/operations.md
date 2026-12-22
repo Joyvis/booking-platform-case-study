@@ -7,7 +7,7 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 
 ## Produção
 
-<img src="../diagrams/operations-1-pt.png" alt="Diagrama: Produção" width="760">
+<p align="center"><img src="../diagrams/operations-1-pt.png" alt="Diagrama: Produção" width="760"></p>
 
 - **Tamanho fixo de propósito.** Sem escalonamento automático: ataques de volume param na borda,
   e limites por IP protegem a API, com limites mais rígidos nos endpoints públicos. Um pico de
@@ -17,7 +17,7 @@ conta-surpresa, com pipeline de entrega, observabilidade e recuperação de um s
 
 ## Do commit à produção
 
-<img src="../diagrams/operations-2-pt.png" alt="Diagrama: Do commit à produção" width="360">
+<p align="center"><img src="../diagrams/operations-2-pt.png" alt="Diagrama: Do commit à produção" width="360"></p>
 
 **Todo pull request** roda lint, o build, os testes afetados pela mudança, a verificação do
 contrato da API e o espelho da especificação, entre outras verificações.

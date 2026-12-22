@@ -27,7 +27,7 @@ their customers, not sign-ups or page views.
 
 ## From idea to measured outcome
 
-<img src="diagrams/data-and-metrics-1-en.png" alt="Diagram: From idea to measured outcome" width="552">
+<p align="center"><img src="diagrams/data-and-metrics-1-en.png" alt="Diagram: From idea to measured outcome" width="552"></p>
 
 - **Success signals with numbers.** Each initiative declares its primary signal, funnel
   targets, guardrails and a kill/adjust rule. Example from the launch plan: sign-up completion

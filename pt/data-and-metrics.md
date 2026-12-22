@@ -27,7 +27,7 @@ entregue aos negócios e aos seus clientes, não cadastros ou visitas à página
 
 ## Da ideia ao resultado medido
 
-<img src="../diagrams/data-and-metrics-1-pt.png" alt="Diagrama: Da ideia ao resultado medido" width="552">
+<p align="center"><img src="../diagrams/data-and-metrics-1-pt.png" alt="Diagrama: Da ideia ao resultado medido" width="552"></p>
 
 - **Sinais de sucesso com números.** Cada iniciativa declara seu sinal principal, metas do funil,
   limites de segurança e uma regra para ajustar ou parar. Exemplo do plano de lançamento:
